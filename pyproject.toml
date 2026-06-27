@@ -4,11 +4,16 @@ requires = [
     "setuptools_scm >= 8.0" # required for PEP 621 support - manages the version number based on git tags.
 ]
 build-backend = "setuptools.build_meta" # Use setuptools as the engine to build this package.
+
+[tool.setuptools]
 include-package-data = true # This ensures that non-code files specified in MANIFEST.in are included in the package distribution.
 
 [tool.setuptools.packages.find]
 namespaces = true
 where = ["src"]
+
+[tool.setuptools_scm]
+fallback_version = "0.0.0"
 
 
 [project]
@@ -27,3 +32,11 @@ license = {file = "LICENSE"}
 keywords = ["steel design", "life cycle analysis", "engineering"]
 
 [project.scripts]
+
+[project.optional-dependencies]
+test = [
+    "pytest >= 8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
